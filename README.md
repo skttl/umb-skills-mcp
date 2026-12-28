@@ -47,11 +47,12 @@ Both tools are read-only. Files are returned as text; upstream scripts are never
 
 | Source ID | Repository | Branch | Exposed major |
 | --- | --- | --- | --- |
-| backoffice-18 | [Backoffice Skills](https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills) | main | 18 |
+| backoffice-18 | [Backoffice Skills](https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills) | v18/main | 18 |
 | backoffice-17 | [Backoffice Skills](https://github.com/umbraco/Umbraco-CMS-Backoffice-Skills) | v17/main | 17 |
 | implementation-17 | [Implementation Skills](https://github.com/umbraco/Umbraco-CMS-Implementation-Skills) | main | 17 |
+| content-modelling-17 | [Content Modelling Skills](https://github.com/umbraco/Umbraco-CMS-Content-Modelling-Skills) | main | 17 |
 
-Implementation guidance is initially exposed only for 17, matching the repository's reference instance, even where individual descriptions say 17+. Broader compatibility requires review. Plugin version `1.0.0` is not a CMS version.
+Implementation guidance is initially exposed only for 17, matching the repository's reference instance, even where individual descriptions say 17+. Broader compatibility requires review. Content modelling retains the previous 17-only exposure; its plugin version `1.0.0` is not a CMS version. Its explicit `Umbraco 17+ site` statement in the upstream README is checked instead; missing, ambiguous, or changed minimum-major declarations fail the refresh.
 
 Every build clones the configured branches, records their commit SHAs, discovers published SKILL.md files and packages tracked UTF-8 text files. Required metadata, duplicate IDs, text size and source-major signals are validated. Symlinks and unsupported text fail the build; binary extensions are excluded. No upstream build, install or script runs.
 

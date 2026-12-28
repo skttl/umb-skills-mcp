@@ -2,7 +2,7 @@
   {
     "id": "backoffice-18",
     "repository": "umbraco/Umbraco-CMS-Backoffice-Skills",
-    "ref": "main",
+    "ref": "v18/main",
     "major": 18,
     "versionFile": "plugins/umbraco-backoffice-skills/.claude-plugin/plugin.json"
   },
@@ -19,5 +19,13 @@
     "ref": "main",
     "major": 17,
     "versionFile": "Directory.Packages.props"
+  },
+  {
+    "id": "content-modelling-17",
+    "repository": "umbraco/Umbraco-CMS-Content-Modelling-Skills",
+    "ref": "main",
+    "major": 17,
+    "versionFile": "README.md",
+    "versionFormat": "cms-minimum-statement"
   }
 ]
