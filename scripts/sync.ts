@@ -2,6 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
 import path from "node:path";
 import { ingest } from "./ingest.js";
+import { declaredCmsMajor } from "./source-version.js";
 import type { Catalog } from "../src/catalog.js";
 
 const root = process.cwd();
@@ -15,6 +16,7 @@ const sources = JSON.parse(
   ref: string;
   major: number;
   versionFile: string;
+  versionFormat?: string;
 }>;
 const catalog: Catalog = { sources: [], skills: [], files: {} };
 const documents: Array<{ asset: string; text: string }> = [];
@@ -53,16 +55,12 @@ for (const config of sources) {
       path.join(checkout, config.versionFile),
       "utf8",
     );
-    const declared = config.versionFile.endsWith(".json")
-      ? Number(JSON.parse(versionText).version.split(".")[0])
-      : Number(
-          versionText.match(/Include="Umbraco\.Cms"\s+Version="(\d+)\./)?.[1],
-        );
+    const declared = declaredCmsMajor(versionText, config.versionFile, config.versionFormat);
     if (declared !== config.major)
       throw new Error(
         `${config.id}: upstream now targets ${declared}, expected ${config.major}. Review sources.json before deployment.`,
       );
-    const { versionFile, ...source } = config;
+    const { versionFile, versionFormat, ...source } = config;
     const snapshot = { ...source, revision };
     const result = await ingest(checkout, snapshot);
     catalog.sources.push(snapshot);
