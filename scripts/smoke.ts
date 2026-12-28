@@ -85,7 +85,7 @@ try {
       17,
       "implementation-17/umbraco-notifications",
     ],
-    ["add a document type", 17, "implementation-17/umbraco-add-document-type"],
+    ["add a document type", 17, "content-modelling-17/umbraco-add-document-type"],
   ] as const) {
     const response = await rpc("tools/call", {
       name: "search_skills",
@@ -110,6 +110,8 @@ try {
     const file = JSON.parse(got.content[0].text);
     assert.match(file.content, /^---/);
     assert.match(file.source_url, /https:\/\/github.com\/umbraco\//);
+    if (expected.startsWith("content-modelling-17/"))
+      assert.match(file.source_url, /github\.com\/umbraco\/Umbraco-CMS-Content-Modelling-Skills\/blob\//);
     if (major === 18) {
       const metadata = await rpc("tools/call", {
         name: "get_skill",
